@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "report-generator"
+version = "0.1.0"
+description = "Athlord Experience service: report-generator."
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.111",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7,<3",
+  "pydantic-settings>=2.3",
+  "athlord-events",
+  "athlord-contracts",
+  "athlord-observability",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx>=0.27", "mypy>=1.10", "ruff>=0.5"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/report_generator"]
+
+[tool.uv.sources]
+athlord-events = { path = "../../libs/athlord-events", editable = true }
+athlord-contracts = { path = "../../libs/athlord-contracts", editable = true }
+athlord-observability = { path = "../../libs/athlord-observability", editable = true }

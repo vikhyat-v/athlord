@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+.next/
+out/
+frontend/.env*.local
+npm-debug.log*
+yarn-error.log*
+
+# Data / models / media (large, not versioned)
+data/samples/*
+!data/samples/.gitkeep
+data/seeds/*
+!data/seeds/.gitkeep
+*.mp4
+*.mov
+*.pt
+*.onnx
+*.pth
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Infra secrets
+*.pem
+*.key
+kubeconfig

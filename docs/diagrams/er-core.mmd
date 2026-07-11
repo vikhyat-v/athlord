@@ -1,0 +1,97 @@
+%% ER — Core operational model (PostgreSQL). Detailed DDL in Phase 3.
+erDiagram
+    ORGANIZATION ||--o{ TEAM : has
+    ORGANIZATION ||--o{ USER : employs
+    TEAM ||--o{ ATHLETE : rosters
+    ATHLETE ||--o{ ATHLETE_PROFILE : owns
+    ATHLETE ||--o{ MEDICAL_RECORD : has
+    TEAM ||--o{ MATCH : plays
+    MATCH ||--o{ CLIP : contains
+    CLIP ||--o{ ANALYSIS : triggers
+    ATHLETE ||--o{ ANALYSIS : subject_of
+    ANALYSIS ||--o{ ANALYSIS_STAGE : tracks
+    ANALYSIS ||--o{ REPORT : produces
+    ANALYSIS ||--o{ FINDING : yields
+
+    ORGANIZATION {
+        uuid id PK
+        string name
+        string tier
+    }
+    USER {
+        uuid id PK
+        uuid organization_id FK
+        string email
+        string role
+    }
+    TEAM {
+        uuid id PK
+        uuid organization_id FK
+        string name
+        string sport
+    }
+    ATHLETE {
+        uuid id PK
+        uuid team_id FK
+        string name
+        date dob
+        string position
+    }
+    ATHLETE_PROFILE {
+        uuid id PK
+        uuid athlete_id FK
+        float height_cm
+        float mass_kg
+        jsonb baselines
+    }
+    MEDICAL_RECORD {
+        uuid id PK
+        uuid athlete_id FK
+        string category
+        jsonb data
+        timestamptz recorded_at
+    }
+    MATCH {
+        uuid id PK
+        uuid team_id FK
+        timestamptz kickoff
+        string opponent
+        jsonb conditions
+    }
+    CLIP {
+        uuid id PK
+        uuid match_id FK
+        string video_uri
+        float fps
+        float duration_s
+    }
+    ANALYSIS {
+        uuid id PK
+        uuid clip_id FK
+        uuid athlete_id FK
+        string status
+        string profile
+        jsonb version_refs
+        timestamptz created_at
+    }
+    ANALYSIS_STAGE {
+        uuid id PK
+        uuid analysis_id FK
+        string stage
+        string status
+        timestamptz updated_at
+    }
+    FINDING {
+        uuid id PK
+        uuid analysis_id FK
+        string domain
+        float confidence
+        jsonb payload
+    }
+    REPORT {
+        uuid id PK
+        uuid analysis_id FK
+        string type
+        string doc_uri
+        timestamptz created_at
+    }

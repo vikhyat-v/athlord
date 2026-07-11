@@ -1,0 +1,33 @@
+# Workspace-wide Python tooling configuration for Athlord.
+# Per-service/library dependencies live in each package's own pyproject.toml.
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["libs", "services", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4", "SIM", "D"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["D"]
+"scripts/**" = ["D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_configs = true
+namespace_packages = true
+explicit_package_bases = true
+
+[tool.pytest.ini_options]
+addopts = "-ra -q"
+testpaths = ["libs", "services"]

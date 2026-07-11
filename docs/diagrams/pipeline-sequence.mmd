@@ -1,0 +1,43 @@
+%% Sequence — Athlord analysis pipeline (happy path)
+sequenceDiagram
+    autonumber
+    actor Client
+    participant GW as API Gateway
+    participant ORCH as Orchestrator
+    participant MEDIA as Media
+    participant CV as CV Chain
+    participant ENG as Science Engines
+    participant AGENTS as Agent Army
+    participant KG as Knowledge Graph
+    participant RAG as RAG/Evidence
+    participant REASON as Reasoning
+    participant PRED as Prediction
+    participant MASTER as Master Agent
+    participant REPORT as Report Generator
+
+    Client->>GW: Upload video + start analysis
+    GW->>ORCH: AnalysisRequested
+    ORCH->>MEDIA: process media
+    MEDIA-->>ORCH: VideoIngested, FramesExtracted
+    ORCH->>CV: run perception
+    CV-->>ORCH: MovementReconstructed
+    ORCH->>ENG: compute physics + biomechanics
+    ENG-->>ORCH: PhysicsComputed, BiomechanicsComputed
+
+    par Fan-out to all agents
+        ORCH->>AGENTS: analyze(context)
+        AGENTS->>KG: link findings
+        AGENTS->>RAG: retrieve evidence
+        AGENTS-->>ORCH: AgentFindingsReady (per agent)
+    end
+
+    ORCH->>REASON: infer causal chain
+    REASON-->>ORCH: CausalChainInferred
+    ORCH->>PRED: forecast fatigue/injury/perf/next
+    PRED-->>ORCH: PredictionsReady
+    ORCH->>MASTER: compose explanation
+    MASTER-->>ORCH: ExplanationComposed (WHY/HOW/CAUSE/NEXT/CHANGE)
+    ORCH->>REPORT: generate report
+    REPORT-->>ORCH: ReportGenerated
+    ORCH-->>GW: AnalysisCompleted
+    GW-->>Client: WebSocket notify + report ready

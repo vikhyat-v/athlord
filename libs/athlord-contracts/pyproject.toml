@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "athlord-contracts"
+version = "0.1.0"
+description = "Athlord API and cross-service DTO contracts (Published Language for REST)."
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.7,<3", "athlord-science-kernel"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.5"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/athlord_contracts"]
+
+[tool.uv.sources]
+athlord-science-kernel = { path = "../athlord-science-kernel", editable = true }

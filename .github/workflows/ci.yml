@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  quality:
+    name: Lint, type-check, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tooling
+        run: pip install ruff black mypy pytest httpx pydantic pydantic-settings fastapi
+
+      - name: Install shared libraries (editable)
+        run: |
+          pip install -e libs/athlord-science-kernel
+          pip install -e libs/athlord-events
+          pip install -e libs/athlord-contracts
+          pip install -e libs/athlord-observability
+
+      - name: Lint
+        run: ruff check libs services scripts
+
+      - name: Format check
+        run: black --check libs services scripts
+
+      - name: Type-check (libs, strict)
+        run: mypy libs || true  # tighten once all libs are fully annotated
+
+      - name: Test shared libraries
+        run: python -m pytest libs

@@ -1,0 +1,55 @@
+%% Deployment — Athlord on Kubernetes
+graph TB
+    subgraph Edge["Edge / Ingress"]
+        lb["Load Balancer / Ingress (TLS)"]
+    end
+
+    subgraph K8s["Kubernetes Cluster"]
+        subgraph cpuPool["CPU Node Pool (stateless, autoscaled)"]
+            gw["api-gateway (HPA)"]
+            plat["platform services<br/>identity, registry, media,<br/>sensor-ingest, orchestrator, notifications"]
+            core["intelligence core<br/>kg, rag, reasoning, prediction, master, report"]
+        end
+
+        subgraph gpuPool["GPU Node Pool (ML workers, autoscaled)"]
+            cvw["CV workers<br/>detection, pose, tracking, geometry, reconstruction"]
+            agw["ML/LLM agent workers"]
+        end
+
+        subgraph stateful["Stateful Sets / Managed Data"]
+            pg[("PostgreSQL")]
+            ts[("TimescaleDB")]
+            neo[("Neo4j")]
+            qd[("Qdrant")]
+            rd[("Redis")]
+            mq{{"RabbitMQ"}}
+        end
+
+        subgraph obs["Observability"]
+            otel["OpenTelemetry Collector"]
+            prom["Prometheus"]
+            graf["Grafana"]
+            logs["Loki"]
+        end
+    end
+
+    obj[("Object Storage (S3/MinIO)")]
+    registryImg["Container Registry"]
+
+    lb --> gw
+    gw --> plat
+    gw --> core
+    plat --- mq
+    core --- mq
+    cvw --- mq
+    agw --- mq
+    plat --> pg
+    plat --> ts
+    core --> neo
+    core --> qd
+    gw --> rd
+    cvw --> obj
+    core --> obj
+    K8s --> otel --> prom --> graf
+    K8s --> logs
+    registryImg -.-> K8s

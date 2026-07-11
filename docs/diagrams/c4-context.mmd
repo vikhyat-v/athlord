@@ -1,0 +1,30 @@
+%% C4 Level 1 — System Context: Athlord
+%% Render with any Mermaid-compatible viewer.
+graph TB
+    coach["Coach / Analyst"]
+    athlete["Athlete"]
+    medical["Medical Staff"]
+    admin["Org Admin"]
+
+    subgraph Athlord["ATHLORD — Scientific Sports Intelligence Platform"]
+        core["Ingest media & sensors,<br/>reconstruct movement,<br/>reason scientifically,<br/>explain, predict & report"]
+    end
+
+    videoSrc["Video Sources<br/>(broadcast, training, drone, multi-cam, slow-mo)"]
+    wearables["Wearables & Devices<br/>(HR, GPS, IMU, EMG, force plates, mocap)"]
+    context["Context Feeds<br/>(weather, surface, crowd, travel)"]
+    evidence["Scientific Evidence<br/>(PubMed, OpenAlex, CrossRef, journals, textbooks)"]
+
+    coach --> Athlord
+    athlete --> Athlord
+    medical --> Athlord
+    admin --> Athlord
+
+    videoSrc --> Athlord
+    wearables --> Athlord
+    context --> Athlord
+    Athlord -->|retrieves & cites| evidence
+
+    Athlord -->|reports, explanations,<br/>predictions, visualizations| coach
+    Athlord --> athlete
+    Athlord --> medical

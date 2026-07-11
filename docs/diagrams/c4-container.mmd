@@ -1,0 +1,109 @@
+%% C4 Level 2 — Container/Service map: Athlord
+graph TB
+    client["Dashboard (Next.js)"]
+    gw["API Gateway / BFF<br/>(FastAPI)"]
+
+    client -->|REST + WebSocket| gw
+
+    subgraph Platform["Platform Contexts"]
+        identity["Identity & Access"]
+        registry["Athlete Registry"]
+        media["Media"]
+        sensors["Sensor Ingest"]
+        orch["Analysis Orchestrator (Saga)"]
+        notif["Notifications"]
+    end
+
+    subgraph Perception["Perception (CV)"]
+        det["Detection"]
+        pose["Pose Estimation"]
+        track["Tracking"]
+        geo["Calibration & Geometry"]
+        recon["Movement Reconstruction"]
+    end
+
+    subgraph Engines["Science Engines"]
+        phys["Physics Engine"]
+        biomech["Biomechanics Engine"]
+    end
+
+    subgraph Agents["Scientific Agent Army"]
+        physio["Physiology"]
+        chem["Chemistry"]
+        anat["Anatomy"]
+        neuro["Neuroscience"]
+        psych["Psychology"]
+        tact["Tactical"]
+        med["Sports Medicine"]
+        env["Environment"]
+    end
+
+    subgraph Core["Intelligence Core"]
+        kg["Knowledge Graph"]
+        rag["RAG / Evidence"]
+        reason["Reasoning Engine"]
+        pred["Prediction Engine"]
+        master["Master Intelligence Agent"]
+    end
+
+    report["Report Generator"]
+
+    bus{{"Event Backbone (RabbitMQ)"}}
+
+    gw --> identity
+    gw --> registry
+    gw --> orch
+    gw --> report
+
+    orch --- bus
+    media --- bus
+    sensors --- bus
+    det --- bus
+    pose --- bus
+    track --- bus
+    geo --- bus
+    recon --- bus
+    phys --- bus
+    biomech --- bus
+    physio --- bus
+    chem --- bus
+    anat --- bus
+    neuro --- bus
+    psych --- bus
+    tact --- bus
+    med --- bus
+    env --- bus
+    reason --- bus
+    pred --- bus
+    master --- bus
+    report --- bus
+
+    Agents --> kg
+    Agents --> rag
+    reason --> kg
+    reason --> rag
+    master --> reason
+    master --> pred
+    master --> report
+
+    subgraph Data["Data Stores"]
+        pg[("PostgreSQL")]
+        ts[("TimescaleDB")]
+        neo[("Neo4j")]
+        qd[("Qdrant")]
+        rd[("Redis")]
+        obj[("Object Storage")]
+    end
+
+    identity --> pg
+    registry --> pg
+    orch --> pg
+    sensors --> ts
+    phys --> ts
+    biomech --> ts
+    kg --> neo
+    rag --> qd
+    gw --> rd
+    orch --> rd
+    media --> obj
+    report --> obj
