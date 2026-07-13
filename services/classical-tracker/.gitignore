@@ -3,5 +3,6 @@ __pycache__/
 *.pyc
 data/uploads/
 data/outputs/
+src/data/
 *.mp4
 !data/.gitkeep
