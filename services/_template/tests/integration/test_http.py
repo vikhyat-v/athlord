@@ -1,7 +1,6 @@
 """Integration test for the HTTP adapter via the composed application."""
 
 from fastapi.testclient import TestClient
-
 from service_template.main import create_app
 
 

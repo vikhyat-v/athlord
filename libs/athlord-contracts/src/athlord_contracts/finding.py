@@ -10,9 +10,8 @@ from __future__ import annotations
 from enum import Enum
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, Field
-
 from athlord_science_kernel import Quantity
+from pydantic import BaseModel, Field
 
 
 class TimeSpan(BaseModel):

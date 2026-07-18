@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import logging
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 
@@ -19,7 +19,7 @@ class _JsonFormatter(logging.Formatter):
 
     def format(self, record: logging.LogRecord) -> str:
         payload: dict[str, Any] = {
-            "ts": datetime.now(timezone.utc).isoformat(),
+            "ts": datetime.now(UTC).isoformat(),
             "level": record.levelname,
             "logger": record.name,
             "message": record.getMessage(),
@@ -40,7 +40,6 @@ def configure_logging(service: str, level: int = logging.INFO) -> None:
         service: The service name, attached to every record for filtering.
         level: The minimum log level to emit.
     """
-
     handler = logging.StreamHandler(sys.stdout)
     handler.setFormatter(_JsonFormatter())
 
@@ -52,7 +51,7 @@ def configure_logging(service: str, level: int = logging.INFO) -> None:
     root.info("logging configured", extra={"service": service})
 
 
-def get_logger(name: str, **context: Any) -> logging.LoggerAdapter:
+def get_logger(name: str, **context: Any) -> logging.LoggerAdapter[logging.Logger]:
     """Return a logger adapter that binds ``context`` (e.g. analysis_id) to every record.
 
     Args:
@@ -62,5 +61,4 @@ def get_logger(name: str, **context: Any) -> logging.LoggerAdapter:
     Returns:
         A :class:`logging.LoggerAdapter` carrying the bound context.
     """
-
     return logging.LoggerAdapter(logging.getLogger(name), dict(context))

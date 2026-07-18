@@ -8,9 +8,9 @@ from __future__ import annotations
 
 import logging
 
+from athlord_observability import configure_logging
 from fastapi import FastAPI
 
-from athlord_observability import configure_logging
 from service_template.adapters.inbound import build_router
 from service_template.infrastructure.config import Settings
 from service_template.infrastructure.container import Container
@@ -22,7 +22,6 @@ def create_app() -> FastAPI:
     Returns:
         A fully wired :class:`fastapi.FastAPI` instance.
     """
-
     settings = Settings()
     configure_logging(settings.service_name, level=logging.getLevelName(settings.log_level))
 

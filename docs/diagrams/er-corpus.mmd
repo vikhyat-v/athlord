@@ -1,0 +1,32 @@
+%% ER — RAG corpus catalog (rag schema, Phase 3) and its link to Qdrant.
+%% The relational catalog is the citation system of record; vectors live in Qdrant, linked by
+%% each chunk's qdrant_point_id.
+erDiagram
+    DOCUMENT ||--o{ CHUNK : "split into"
+    CHUNK ||..|| QDRANT_POINT : "embedded as"
+
+    DOCUMENT {
+        uuid id PK
+        string source "UNIQUE(source,external_id)"
+        string external_id
+        string doi
+        int year
+        string discipline
+        string quality_tier
+        text title
+        jsonb authors
+    }
+    CHUNK {
+        uuid id PK
+        uuid document_id FK
+        int ordinal "UNIQUE(document_id,ordinal)"
+        text text
+        int token_count
+        string embedding_model
+        uuid qdrant_point_id UK
+    }
+    QDRANT_POINT {
+        uuid id "= chunk.qdrant_point_id"
+        vector embedding "1024-d cosine"
+        payload filters "discipline,year,quality_tier,doi,source,document_id"
+    }

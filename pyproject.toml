@@ -13,6 +13,9 @@ ignore = ["D203", "D213"]
 [tool.ruff.lint.per-file-ignores]
 "**/tests/**" = ["D"]
 "scripts/**" = ["D"]
+# Alembic migrations are mechanical DDL; module docstrings document them, but the generated
+# upgrade/downgrade functions follow Alembic convention and are exempt from docstring rules.
+"**/migrations/**" = ["D103"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
@@ -29,5 +32,7 @@ namespace_packages = true
 explicit_package_bases = true
 
 [tool.pytest.ini_options]
-addopts = "-ra -q"
+addopts = "-ra -q --import-mode=importlib"
 testpaths = ["libs", "services"]
+# importlib import mode lets identically-named test modules (e.g. each service's
+# tests/unit/test_schema.py) coexist without sys.path basename collisions.

@@ -29,7 +29,7 @@ class Quantity(BaseModel):
     ci: tuple[float, float] | None = None
 
     @model_validator(mode="after")
-    def _validate_ci(self) -> "Quantity":
+    def _validate_ci(self) -> Quantity:
         if self.ci is not None:
             low, high = self.ci
             if low > high:

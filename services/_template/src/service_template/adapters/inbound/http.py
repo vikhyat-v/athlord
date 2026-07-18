@@ -29,7 +29,6 @@ def build_router(get_status: GetStatusUseCase) -> APIRouter:
     Returns:
         A configured :class:`fastapi.APIRouter`.
     """
-
     router = APIRouter()
 
     @router.get("/healthz", response_model=StatusResponse, tags=["health"])

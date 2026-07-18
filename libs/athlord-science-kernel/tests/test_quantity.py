@@ -1,7 +1,6 @@
 """Unit tests for scientific primitives."""
 
 import pytest
-
 from athlord_science_kernel import Quantity, Unit, Vector3
 
 

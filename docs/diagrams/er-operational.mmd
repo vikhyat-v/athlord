@@ -1,0 +1,138 @@
+%% ER — Implemented operational model (Phase 3).
+%% Cross-context references (dashed intent) are stored as indexed UUIDs, not DB foreign keys,
+%% because each service owns its own schema. Solid relationships are real intra-schema FKs.
+erDiagram
+    %% ---- identity schema ----
+    ORGANIZATION ||--o{ USER : has
+    USER }o--o{ ROLE : granted
+    ROLE }o--o{ PERMISSION : bundles
+    USER ||--o{ REFRESH_TOKEN : issues
+
+    %% ---- registry schema ----
+    TEAM ||--o{ ATHLETE : rosters
+    ATHLETE ||--o{ ATHLETE_PROFILE : "has history"
+    TEAM ||--o{ MATCH : plays
+    MATCH ||--o{ CLIP : contains
+    ATHLETE ||--o{ CLIP : "focus of"
+
+    %% ---- medical schema (restricted) ----
+    ATHLETE ||--o{ MEDICAL_RECORD : "has (cross-schema)"
+    ATHLETE ||--o{ INJURY : "has (cross-schema)"
+
+    %% ---- orchestrator schema ----
+    ANALYSIS ||--o{ ANALYSIS_STAGE : tracks
+    ANALYSIS ||--o{ FINDING : yields
+    ANALYSIS ||--o{ REPORT : produces
+
+    ORGANIZATION {
+        uuid id PK
+        string name UK
+        string tier
+    }
+    USER {
+        uuid id PK
+        uuid organization_id FK
+        string email UK
+        string hashed_password
+        bool is_active
+    }
+    ROLE {
+        uuid id PK
+        string name UK
+    }
+    PERMISSION {
+        uuid id PK
+        string code UK
+    }
+    REFRESH_TOKEN {
+        uuid id PK
+        uuid user_id FK
+        string token_hash UK
+        timestamptz expires_at
+        timestamptz revoked_at
+    }
+    TEAM {
+        uuid id PK
+        uuid organization_id "logical ref -> identity"
+        string name
+        string sport
+    }
+    ATHLETE {
+        uuid id PK
+        uuid team_id FK
+        string given_name
+        string family_name
+        date dob
+        string dominant_side
+        string status
+    }
+    ATHLETE_PROFILE {
+        uuid id PK
+        uuid athlete_id FK
+        timestamptz effective_from
+        float height_cm
+        float mass_kg
+        jsonb baselines
+    }
+    MATCH {
+        uuid id PK
+        uuid team_id FK
+        timestamptz kickoff
+        string opponent
+        jsonb conditions
+    }
+    CLIP {
+        uuid id PK
+        uuid match_id FK
+        uuid athlete_id FK
+        string video_uri
+        float fps
+        float duration_s
+    }
+    MEDICAL_RECORD {
+        uuid id PK
+        uuid athlete_id FK
+        string category
+        jsonb data "encrypted"
+        timestamptz recorded_at
+    }
+    INJURY {
+        uuid id PK
+        uuid athlete_id FK
+        string body_region
+        string mechanism
+        string status
+        date onset_date
+    }
+    ANALYSIS {
+        uuid id PK
+        uuid clip_id "logical ref -> registry"
+        uuid athlete_id "logical ref -> registry"
+        uuid organization_id "logical ref -> identity"
+        string status
+        jsonb version_refs
+        string config_hash
+    }
+    ANALYSIS_STAGE {
+        uuid id PK
+        uuid analysis_id FK
+        string stage "UNIQUE(analysis_id,stage)"
+        string status
+        int attempt
+        jsonb metrics
+    }
+    FINDING {
+        uuid id PK
+        uuid analysis_id FK
+        string domain
+        float confidence
+        int time_start_ms
+        int time_end_ms
+        jsonb payload
+    }
+    REPORT {
+        uuid id PK
+        uuid analysis_id FK
+        string type
+        string doc_uri
+    }

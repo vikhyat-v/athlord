@@ -1,13 +1,13 @@
 """Unit test for the example use case, using an injected fake clock (no I/O)."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from service_template.application.get_status import GetStatusUseCase
 
 
 class _FrozenClock:
     def now(self) -> datetime:
-        return datetime(2026, 1, 1, tzinfo=timezone.utc)
+        return datetime(2026, 1, 1, tzinfo=UTC)
 
 
 def test_get_status_reports_healthy() -> None:

@@ -18,16 +18,16 @@ class Vector3:
     y: float
     z: float
 
-    def __add__(self, other: "Vector3") -> "Vector3":
+    def __add__(self, other: Vector3) -> Vector3:
         return Vector3(self.x + other.x, self.y + other.y, self.z + other.z)
 
-    def __sub__(self, other: "Vector3") -> "Vector3":
+    def __sub__(self, other: Vector3) -> Vector3:
         return Vector3(self.x - other.x, self.y - other.y, self.z - other.z)
 
-    def __mul__(self, scalar: float) -> "Vector3":
+    def __mul__(self, scalar: float) -> Vector3:
         return Vector3(self.x * scalar, self.y * scalar, self.z * scalar)
 
-    def dot(self, other: "Vector3") -> float:
+    def dot(self, other: Vector3) -> float:
         """Return the dot product with ``other``."""
         return self.x * other.x + self.y * other.y + self.z * other.z
 

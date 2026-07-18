@@ -24,6 +24,7 @@ athlord/
 │   ├── athlord-contracts/      # API DTOs (Pydantic) — Published Language for REST
 │   ├── athlord-events/         # event envelopes + schemas — Published Language for EDA
 │   ├── athlord-observability/  # logging, tracing, metrics helpers
+│   ├── athlord-persistence/    # SQLAlchemy base factory, mixins, sessions, outbox/inbox, Alembic
 │   └── athlord-science-kernel/ # shared scientific value objects & units (SI, quantities)
 │
 ├── services/                   # one microservice per bounded context (Clean Architecture)
@@ -86,6 +87,10 @@ services/<name>/
 ├── README.md                   # scope, responsibilities, events in/out, APIs
 ├── pyproject.toml              # deps + tooling for this service
 ├── Dockerfile
+├── alembic.ini                 # (data-owning services) migration config
+├── migrations/                 # (data-owning services) Alembic env + versioned migrations
+│   ├── env.py                  # thin wrapper over athlord_persistence.run_migrations
+│   └── versions/
 ├── src/<pkg>/
 │   ├── __init__.py
 │   ├── main.py                 # composition root (DI wiring, app/consumer bootstrap)
@@ -94,11 +99,16 @@ services/<name>/
 │   ├── adapters/
 │   │   ├── inbound/            # api routers / event consumers
 │   │   └── outbound/           # repositories / external clients
-│   └── infrastructure/         # config, DI container, db, migrations
+│   └── infrastructure/         # config, DI container
+│       ├── db/                 # (relational) declarative base + SQLAlchemy models
+│       └── vector/             # (rag-evidence) Qdrant collection bootstrap
 └── tests/
     ├── unit/
     └── integration/
 ```
+
+Concrete schemas, per-service Alembic migrations, and store selection are specified in
+[`08-database-design.md`](08-database-design.md) (Phase 3).
 
 The `_template` service is a working reference implementation of this skeleton. New services are
 created by `make scaffold NAME=<name>` (see `scripts/scaffold_service.py`), which copies the
@@ -114,6 +124,9 @@ template and rewrites package names.
   services emit consistent telemetry and propagate `analysis_id`/`trace_id`.
 - **`athlord-science-kernel`** — SI units, `Quantity` value objects, coordinate frames, and shared
   scientific primitives used by the engines and agents.
+- **`athlord-persistence`** — SQLAlchemy 2.0 base factory (schema-per-service isolation), naming
+  convention, timestamp/UUID mixins, session/unit-of-work helper, transactional outbox + inbox
+  mixins, and the Alembic run helper. Shares *code*, never a schema.
 
 ## 4. Conventions
 

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "athlord-persistence"
+version = "0.1.0"
+description = "Shared persistence toolkit for Athlord relational services (SQLAlchemy 2.0 + Alembic support)."
+requires-python = ">=3.12"
+dependencies = [
+  "sqlalchemy>=2.0,<3",
+  "psycopg[binary]>=3.1",
+  "pydantic>=2.7,<3",
+  "pydantic-settings>=2.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.5"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/athlord_persistence"]

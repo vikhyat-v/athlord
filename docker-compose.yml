@@ -1,8 +1,9 @@
 # Local development stack: all Athlord data stores + the event backbone.
 # Application services are added per-phase; this file provides the backing infrastructure
 # they depend on. Values default for local dev only — never use these in production.
-
-name: athlord
+#
+# Compose file format v3 (compatible with docker-compose v1.x).
+version: "3.8"
 
 services:
   postgres:

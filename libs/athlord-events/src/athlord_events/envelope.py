@@ -8,7 +8,7 @@ service against JSON Schemas published alongside this package.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -18,7 +18,7 @@ from athlord_events.registry import EventType
 
 
 def _utcnow() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 class EventEnvelope(BaseModel):
@@ -52,7 +52,7 @@ class EventEnvelope(BaseModel):
         payload: dict[str, Any] | None = None,
         *,
         schema_version: str = "1.0",
-    ) -> "EventEnvelope":
+    ) -> EventEnvelope:
         """Create a new envelope caused by this one.
 
         Propagates ``analysis_id`` and ``trace_id`` and sets ``causation_id`` to this
@@ -66,7 +66,6 @@ class EventEnvelope(BaseModel):
         Returns:
             A new :class:`EventEnvelope` linked to this one.
         """
-
         return EventEnvelope(
             event_type=event_type,
             schema_version=schema_version,

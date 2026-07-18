@@ -7,13 +7,17 @@ help: ## Show this help.
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2}'
 
+.PHONY: verify
+verify: ## Run full verification (pytest + mypy + DB migrations + Qdrant smoke test).
+	bash scripts/verify.sh
+
 .PHONY: up
 up: ## Start local infrastructure + core services (docker compose).
-	docker compose up -d
+	COMPOSE_PROJECT_NAME=athlord docker-compose up -d 2>/dev/null || docker compose up -d
 
 .PHONY: down
 down: ## Stop local infrastructure.
-	docker compose down
+	COMPOSE_PROJECT_NAME=athlord docker-compose down 2>/dev/null || docker compose down
 
 .PHONY: logs
 logs: ## Tail docker compose logs.

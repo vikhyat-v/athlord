@@ -5,8 +5,8 @@ structured ``Finding`` produced by scientific agents. OpenAPI (via FastAPI) and 
 generated TypeScript types both derive from these models, so contracts never drift.
 """
 
-from athlord_contracts.finding import CausalLink, Evidence, Finding, TimeSpan
 from athlord_contracts.analysis import AnalysisRequest, AnalysisStatus, Explanation
+from athlord_contracts.finding import CausalLink, Evidence, Finding, TimeSpan
 
 __all__ = [
     "AnalysisRequest",

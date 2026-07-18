@@ -24,7 +24,6 @@ class GetStatusUseCase:
         Returns:
             A :class:`ServiceStatus` describing the service's current health.
         """
-
         # Real services would probe dependencies here via injected ports.
         _ = self._clock.now()
         return ServiceStatus(

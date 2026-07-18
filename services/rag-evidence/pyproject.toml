@@ -12,9 +12,14 @@ dependencies = [
   "uvicorn[standard]>=0.30",
   "pydantic>=2.7,<3",
   "pydantic-settings>=2.3",
+  "sqlalchemy>=2.0,<3",
+  "alembic>=1.13",
+  "psycopg[binary]>=3.1",
+  "qdrant-client>=1.9",
   "athlord-events",
   "athlord-contracts",
   "athlord-observability",
+  "athlord-persistence",
 ]
 
 [project.optional-dependencies]
@@ -27,3 +32,4 @@ packages = ["src/rag_evidence"]
 athlord-events = { path = "../../libs/athlord-events", editable = true }
 athlord-contracts = { path = "../../libs/athlord-contracts", editable = true }
 athlord-observability = { path = "../../libs/athlord-observability", editable = true }
+athlord-persistence = { path = "../../libs/athlord-persistence", editable = true }

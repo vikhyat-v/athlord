@@ -1,7 +1,6 @@
 """Unit tests for the Finding contract."""
 
 import pytest
-
 from athlord_contracts import Finding, TimeSpan
 from athlord_science_kernel import Quantity, Unit
 

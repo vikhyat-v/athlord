@@ -3,10 +3,11 @@
 import json
 import logging
 
+import pytest
 from athlord_observability import configure_logging, get_logger
 
 
-def test_logging_emits_json_with_context(capsys) -> None:
+def test_logging_emits_json_with_context(capsys: pytest.CaptureFixture[str]) -> None:
     configure_logging("test-service", level=logging.INFO)
     log = get_logger("test", analysis_id="abc-123")
     log.info("hello")

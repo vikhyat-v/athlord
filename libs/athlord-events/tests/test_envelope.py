@@ -25,7 +25,7 @@ def test_caused_propagates_correlation_and_sets_causation() -> None:
 def test_envelope_is_immutable() -> None:
     env = EventEnvelope(event_type=EventType.VIDEO_INGESTED, analysis_id=uuid4())
     try:
-        env.schema_version = "2.0"  # type: ignore[misc]
+        env.schema_version = "2.0"
     except Exception:  # pydantic raises on frozen mutation
         return
     raise AssertionError("Envelope should be immutable")
